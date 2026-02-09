@@ -22,11 +22,59 @@ export class MyCard extends LitElement {
       :host {
         display: block;
       }
-    `;
+      .card {
+  display: inline-block;
+  text-align: center;
+  width: 400px;
+  border:2px solid black;
+  border-radius: 4px;
+  margin: 16px 8px;
+}
+
+@media (max-width: 500px) {
+  div {
+    transform: scale(0.7);
+  }
+}
+
+.details {
+  display: block;
+  background-color: navy;
+  color: white;
+  margin: 8px 142px;
+  padding: 8px 32px;
+  border-radius: 16px;
+}
+
+@media screen and (min-width: 500px) and (max-width: 800px) {
+  .details {
+    display: block;
+    margin: 8px 142px;
+    padding: 8px 32px;
+    border-radius: 16px;
+  }
+}
+
+.card-image {
+  width: 300px;
+  padding-top: 10px;
+
+}
+
+.card.fancy {
+  background-color: hotpink;
+}
+
+.card-title {
+  font-size: 32px;
+  font-weight: bold;
+}
+    `
   }
 
   render() {
     return html`<div>${this.title}</div>`;
+    
   }
 
   static get properties() {
@@ -37,3 +85,4 @@ export class MyCard extends LitElement {
 }
 
 globalThis.customElements.define(MyCard.tag, MyCard);
+
