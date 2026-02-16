@@ -26,38 +26,85 @@
 <body>
   <h1>polaris-chip</h1>
   <!-- this is going to do whatever the tag's defaults are -->
-  <polaris-chip title="News of Record" link="https://psu.edu/"></polaris-chip>
-  <polaris-chip title="Faculty and Staff"></polaris-chip>
-  <polaris-chip title="Sports are the only thing that matter"></polaris-chip>
-  <polaris-chip title="Grants and donations"></polaris-chip>
-
-  <h1>my-card</h1>
-  <my-card></my-card>
-  <div class="control-wrapper">
-  <button class="duplicate">Clone Card</button>
-  <button class="title">Change title</button>
-  <button class="img-change">Change image</button>
-  <button id="bg-change">Change background</button>
-  <button id="delete">Delete card</button>
-</div>
-<div id="cardlist">
-  <div class="card">
-    <img class ="card-image" 
-       <img class ="card-image" src="https://th.bing.com/th/id/OIP._wWculaxcZ-DcZxKVv7HXQHaEK?w=333&h=187&c=7&r=0&o=7&dpr=2&pid=1.7&rm=3"
-    alt="Penn State Nittany Lions"></img>
-  <div class="card-title">Penn State Nittany Lions</div>
-    <p>
-      The Nittany Lion logo is blue and white, and it is the logo that represents the athletic teams for the Pennsylvania State University.  Penn State University is located in University Park, Pennsylvania.
-    </p>
-    <a href="https://hax.psu.edu">
-      <button class="details">Details</button>
-    </a>
+   <div class="controls">
+    <polaris-chip title="Add another card" link="#" id="add"></polaris-chip>
+    <polaris-chip title="Change card" link="#" id="transform"></polaris-chip>
+    <polaris-chip title="Delete last card" link="#" id="delete"></polaris-chip>
   </div>
-</div>    
+
+  <h1>Big Ten Schools</h1>
+  <div class="card-container"> 
+    <my-card 
+      title="Penn State Nittany Lions" 
+      image="https://logodix.com/logo/731770.png"
+      description="University Park, Pennsylvania"
+      buttonText="Details"
+      emoji="128143"
+      background-color="white">
+    </my-card>
+
+    <my-card 
+      title="Ohio State Buckeyes" 
+      image="https://logodix.com/logo/379614.png"
+      description="Columbus, Ohio"
+      buttonText="Details"
+      emoji="127856"
+      background-color="white">
+    </my-card>
+
+    <my-card 
+      title="Michigan Wolverines" 
+      image="https://www.marefa.org/w/images/thumb/f/fb/Michigan_Wolverines_logo.svg/588px-Michigan_Wolverines_logo.svg.png?20231012121117"
+      description="Ann Arbor, Michigan"
+      buttonText="Details"
+       emoji="127891"
+      background-color="white">
+    </my-card>
+
+    <my-card 
+      title="Oregon Ducks" 
+      image="https://logodix.com/logo/1015033.jpg"
+      description="Eugene, Oregon"
+      buttonText="Details"
+      emoji="127876"
+      background-color="white">
+    </my-card>
+
+    <my-card 
+      title="USC Trojans" 
+      image="https://logodix.com/logo/607017.png"
+      description="Los Angeles, California"
+      buttonText="Details"
+      emoji="🧳"
+      background-color="white">
+    </my-card>
+  </div>
 
   <!-- this is what is bringing in the definition for this tag -->
   <script type="module" src="./src/polaris-chip.js"></script>
   <script type="module" src="./src/my-card.js"></script>
+
+   <script>
+    document.querySelector('#add').addEventListener('click', () => {
+      const newCard = document.createElement('my-card');
+      document.querySelector('.card-container').appendChild(newCard);
+    });
+
+    document.querySelector('#transform').addEventListener('click', () => {
+      const firstCard = document.querySelector('my-card');
+      if (firstCard) {
+        firstCard.title = "I've Been Changed!";
+        firstCard.buttonText = "Wow!";
+      }
+    });
+
+    document.querySelector('#delete').addEventListener('click', () => {
+      const container = document.querySelector('.card-container');
+      if (container.lastElementChild) {
+        container.lastElementChild.remove();
+      }
+    });
+  </script>
 </body>
 
 </html>
